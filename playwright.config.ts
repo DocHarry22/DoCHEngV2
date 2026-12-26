@@ -30,7 +30,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "node node_modules/next/dist/bin/next start -p 43187",
+    command: "node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 43187",
     url: "http://localhost:43187/api/health",
     reuseExistingServer: false,
     timeout: 120_000,

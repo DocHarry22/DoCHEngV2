@@ -1,4 +1,5 @@
 import type { CatalogueProduct } from "@/lib/catalogue";
+import { portfolioProducts } from "@/lib/portfolio-products";
 // This curated set was explicitly named by the owner in the upgrade request.
 // Repository discovery does not add entries here; newly discovered projects remain private candidates.
 const common = {
@@ -15,6 +16,7 @@ const common = {
     "Public entry-page verification is separate from full workflow and production acceptance testing.",
 };
 export const selectedProducts: CatalogueProduct[] = [
+  ...portfolioProducts,
   {
     ...common,
     id: "app-paperplane",
@@ -84,14 +86,14 @@ export const selectedProducts: CatalogueProduct[] = [
     platforms: ["Web", "Android"],
     status: "beta",
     pricingNote: "The public library and graph can be opened without checkout. Paid plan prices are not published. Live trivia requires an active room and connection; learning and advanced research depend on service availability.",
-    releaseNotes: "Public library, trivia room selection, research hub and graph checked on 22 October 2026, including rendered 3D and 2D views. The graph uses compatibility mode; Knowledge Engine and solo practice were unavailable. Android 1.0.3 remains the current published preview.",
+    releaseNotes: "Public library, trivia room selection, research hub and graph checked on 22 October 2026, including rendered 3D and 2D views. The graph uses compatibility mode; Knowledge Engine and solo practice were unavailable. Android 1.0.3 is the historically verified public preview listed here; newer native development builds are separate and do not replace it.",
     icon: "apologia-sancta",
     support: "/support?product=apologia-sancta#contact-form",
     launch: {
       url: "https://sandybrown-bear-488955.hostingersite.com/",
-      checkedAt: "2026-10-22",
+      checkedAt: "2026-12-26",
       scope:
-        "Public catalogue, trivia room selection and research hub. The linked graph renders in 3D and 2D compatibility mode; learning and advanced research remain service dependent.",
+        "Public landing page checked 26 December; library and graph preview previously checked. Live learning, quiz and research services remain unaccepted.",
     },
     releases: [
       {
@@ -125,22 +127,22 @@ export const selectedProducts: CatalogueProduct[] = [
     summary:
       "An independent fashion boutique with its own shopping experience.",
     description:
-      "Thasi Étoile is a South African fashion boutique project with its own catalogue and visual identity. The public storefront entry page was verified against the existing Hostinger deployment. Store transactions, fulfilment, account security and third-party affiliate workflows are independently operated and have not been validated by this software hub.",
+      "Thasi Étoile is a South African fashion boutique project with its own catalogue and visual identity. The public storefront is now available at thasi.shop. Affiliate discovery is live; direct checkout remains closed and native-app feature work is not a released APK. Store transactions, fulfilment, account security and third-party affiliate workflows are independently operated and have not been validated by this software hub.",
     audience: "Fashion shoppers and boutique customers",
     features: [
       "Independent fashion storefront",
-      "Product discovery and catalogue browsing",
+      "Product discovery and affiliate catalogue browsing",
       "Separate store policies and customer workflows",
     ],
     platforms: ["Web"],
-    status: "beta",
+    status: "live",
     icon: "thasi-etoile",
     support: "/support?product=thasi-etoile#contact-form",
     launch: {
-      url: "https://lightsalmon-kingfisher-947477.hostingersite.com/",
-      checkedAt: "2026-10-18",
+      url: "https://thasi.shop/",
+      checkedAt: "2026-12-26",
       scope:
-        "Public storefront entry page only; commerce workflows not tested.",
+        "Live independent storefront and catalogue; direct checkout and fulfilment are not available or independently verified.",
     },
   },
   {
@@ -159,14 +161,14 @@ export const selectedProducts: CatalogueProduct[] = [
       "Separate product pricing and order policies",
     ],
     platforms: ["Web"],
-    status: "beta",
+    status: "live",
     icon: "water-nest",
     support: "/support?product=water-nest#contact-form",
     launch: {
       url: "https://waternest.co.za/",
-      checkedAt: "2026-10-18",
+      checkedAt: "2026-12-26",
       scope:
-        "Public water-treatment storefront entry page only; transactions not tested.",
+        "Live water-treatment storefront and publicly visible catalogue; transaction and fulfilment acceptance are separate.",
     },
   },
 ];

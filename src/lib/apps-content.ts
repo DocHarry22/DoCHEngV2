@@ -51,6 +51,7 @@ export type EcosystemApp = {
   pricingModel: PricingState;
   sortOrder: number;
   availabilityNote?: string;
+  verifiedWeb?: EcosystemManifestApp["verifiedWeb"];
   ctas: EcosystemAppCTA[];
 };
 
@@ -84,7 +85,7 @@ function toCompatibilityCtas(app: EcosystemManifestApp): EcosystemAppCTA[] {
   ) {
     ctas.push({
       type: "open-app",
-      label: app.status === "beta" ? "Open Beta" : "Open Application",
+      label: app.verifiedWeb.scope === "login-page" ? "Open Sign-in" : app.status === "beta" ? "Open Beta" : "Open Application",
       href: app.webUrl,
       external: true,
     });
@@ -153,7 +154,8 @@ export const ecosystemApps: EcosystemApp[] = getAllApps()
     icon: toCompatibilityIcon(app.iconKey),
     pricingModel: "tbd",
     sortOrder: app.sortOrder,
-    availabilityNote: availabilityNoteByStatus[app.status],
+    availabilityNote: app.verifiedWeb?.scope === "login-page" ? "Public sign-in only; workflows are not accepted." : availabilityNoteByStatus[app.status],
+    verifiedWeb: app.verifiedWeb,
     ctas: toCompatibilityCtas(app),
   }));
 

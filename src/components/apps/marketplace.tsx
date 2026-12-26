@@ -5,6 +5,8 @@ import {
   type CatalogueProduct,
   filterCatalogue,
   productAction,
+  portfolioReadiness,
+  portfolioLabel,
   categories,
 } from "@/lib/catalogue";
 import { ProductIcon } from "./product-icon";
@@ -57,7 +59,7 @@ export function Marketplace({ products }: { products: CatalogueProduct[] }) {
       "Platform",
       [...new Set(products.flatMap((p) => p.platforms))],
     ],
-    ["status", "Release status", ["live", "beta", "coming-soon", "planned"]],
+    ["status", "Release status", ["live", "beta", "planned"]],
     ["pricing", "Pricing", ["free", "paid", "unconfirmed"]],
   ];
   function cards(items: CatalogueProduct[], title: string) {
@@ -75,7 +77,7 @@ export function Marketplace({ products }: { products: CatalogueProduct[] }) {
                 <div className="flex items-start justify-between gap-3">
                   <ProductIcon slug={p.icon} imageUrl={p.logoUrl} />
                   <span className="status-pill">
-                    {p.status.replaceAll("-", " ")}
+                    {portfolioLabel(p)}
                   </span>
                 </div>
                 <div>
@@ -90,6 +92,7 @@ export function Marketplace({ products }: { products: CatalogueProduct[] }) {
                 <p className="flex-1 text-sm leading-relaxed text-[var(--text-subtle)]">
                   {p.summary}
                 </p>
+                {p.launch ? <p className="text-xs text-[var(--text-muted)]">Entry checked {p.launch.checkedAt}. {p.launch.scope}</p> : <p className="text-xs text-[var(--text-muted)]">No verified public launch link.</p>}
                 <div className="flex flex-wrap gap-2">
                   {p.platforms.map((platform) => (
                     <span className="status-pill" key={platform}>
@@ -164,13 +167,13 @@ export function Marketplace({ products }: { products: CatalogueProduct[] }) {
               <select
                 aria-label={label}
                 className="field mt-2"
-                value={filters[key]}
+                value={key === "status" && filters[key] === "coming-soon" ? "planned" : filters[key]}
                 onChange={(e) => update(key, e.target.value)}
               >
                 <option value="">All {label.toLowerCase()}</option>
                 {values.map((v) => (
                   <option key={v} value={v}>
-                    {v.replaceAll("-", " ")}
+                    {key === "status" ? ({ live: "Live / production channels", beta: "Usable previews", planned: "In development" }[v] ?? v) : v.replaceAll("-", " ")}
                   </option>
                 ))}
               </select>
@@ -200,41 +203,9 @@ export function Marketplace({ products }: { products: CatalogueProduct[] }) {
           </p>
         </Card>
       ) : null}
-      {cards(
-        filtered.filter((p) => p.category !== "Sister Projects" && p.featured),
-        "Featured applications",
-      )}
-      {cards(
-        filtered.filter(
-          (p) =>
-            p.category !== "Sister Projects" &&
-            !p.featured &&
-            p.status === "live",
-        ),
-        "New releases",
-      )}
-      {cards(
-        filtered.filter(
-          (p) =>
-            p.category !== "Sister Projects" &&
-            !p.featured &&
-            p.status === "beta",
-        ),
-        "Beta applications",
-      )}
-      {cards(
-        filtered.filter(
-          (p) =>
-            p.category !== "Sister Projects" &&
-            !p.featured &&
-            (p.status === "planned" || p.status === "coming-soon"),
-        ),
-        "Coming soon",
-      )}
-      {cards(
-        filtered.filter((p) => p.category === "Sister Projects"),
-        "Sister projects · independent products",
-      )}
+      {cards(filtered.filter((p) => portfolioReadiness(p) === "live"), "Live and production channels")}
+      {cards(filtered.filter((p) => portfolioReadiness(p) === "beta"), "Usable previews and public betas")}
+      {cards(filtered.filter((p) => portfolioReadiness(p) === "planned"), "In development — not ready for public use")}
       {compared.length ? (
         <Card id="comparison" className="overflow-x-auto">
           <h2 className="mb-4 text-2xl font-semibold">Compare applications</h2>
@@ -269,7 +240,7 @@ export function Marketplace({ products }: { products: CatalogueProduct[] }) {
                   <th className="p-3">
                     <Link href={`/products/${p.slug}`}>{p.name}</Link>
                   </th>
-                  <td className="p-3">{p.status}</td>
+                  <td className="p-3">{portfolioLabel(p)}</td>
                   <td className="p-3">{p.platforms.join(", ")}</td>
                   <td className="p-3">{p.pricing}</td>
                   <td className="p-3">{p.audience}</td>

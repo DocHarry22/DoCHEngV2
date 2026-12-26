@@ -268,10 +268,10 @@ const registrySeed: EcosystemRegistryEntry[] = [
   {
     id: "app-compass",
     entryType: "ecosystem-app",
-    name: "DoCHEng Compass",
+    name: "CourseCompass SA (DoCHEng Compass)",
     slug: "compass",
     description:
-      "Academic planning for STEM pathways, requirements, and progression decisions.",
+      "South African APS, programme discovery, admission requirements, funding and study-planning pilot.",
     category: "student",
     role: "product",
     lifecycle: "planned",
@@ -325,12 +325,17 @@ export const ecosystemRegistry: EcosystemRegistryEntry[] = registrySeed.map(
     > = {
       desk: {
         url: "https://docheng-desk2.vercel.app/login",
-        checkedAt: "2026-10-18",
+        checkedAt: "2026-12-26",
         scope: "login-page",
       },
       resume: {
-        url: "https://resume.docheng.co.za/resume-scanner/",
-        checkedAt: "2026-10-18",
+        url: "https://resume.docheng.co.za/",
+        checkedAt: "2026-12-26",
+        scope: "public-interface",
+      },
+      compass: {
+        url: "https://coursecompass-sa.thletsholo2.chatgpt.site",
+        checkedAt: "2026-12-26",
         scope: "public-interface",
       },
     };
@@ -338,6 +343,7 @@ export const ecosystemRegistry: EcosystemRegistryEntry[] = registrySeed.map(
     return {
       ...entry,
       status: evidence ? "beta" : entry.status,
+      lifecycle: evidence ? "active" : entry.lifecycle,
       currentUrl: evidence?.url,
       futureUrl: undefined,
       intendedSubdomain: evidence ? new URL(evidence.url).hostname : undefined,

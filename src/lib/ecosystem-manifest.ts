@@ -294,7 +294,7 @@ export function getAppPrimaryAction(app: EcosystemManifestApp): {
   ) {
     if (app.verifiedWeb && app.webUrl === app.verifiedWeb.url) {
       return {
-        label: app.status === "beta" ? "Open Beta" : "Open Application",
+        label: app.verifiedWeb.scope === "login-page" ? "Open Sign-in" : app.status === "beta" ? "Open Beta" : "Open Application",
         href: app.webUrl,
         external: true,
       };

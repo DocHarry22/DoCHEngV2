@@ -6,6 +6,7 @@ export const categories = [
   "Career and Education",
   "Documents and Business",
   "Research and Development",
+  "Games and Learning",
   "Sister Projects",
 ] as const;
 export type ProductCategory = (typeof categories)[number];
@@ -88,14 +89,14 @@ const details: Record<
   compass: {
     category: "Career and Education",
     description:
-      "An academic planning project for exploring programmes, entry requirements and study pathways. Both earlier and newer implementations were discovered. The intended Hostinger subdomain currently serves a hosting default page, so there is no verified public application launch.",
+      "CourseCompass SA is a South African academic planning pilot for programme discovery, APS guidance, funding and study pathways. The current published Sites entry is available; later saved development revisions, paid access, hosted sign-in and native applications have not completed production acceptance. The intended custom subdomains are not used as launch links.",
     features: [
-      "Academic pathway planning project",
-      "Programme and entry requirement exploration",
-      "Student and advisor workflows under development",
+      "Programme and institution discovery in the published pilot",
+      "APS and admission requirement guidance",
+      "Funding guidance and study planning; verify requirements with institutions",
     ],
     pricingNote:
-      "Existing Student R59/month and Advisor R199/month proposals remain unconfirmed. Launch dates and final prices have not been approved.",
+      "Public pilot entry; the parent hub does not sell CourseCompass access. Paid tier entitlement and checkout require separate verification.",
   },
 };
 export const baseCatalogue: CatalogueProduct[] = [
@@ -145,16 +146,29 @@ export const baseCatalogue: CatalogueProduct[] = [
   ...product,
   screenshots: productPreviews[product.slug] ?? product.screenshots,
 }));
+export type PortfolioReadiness = "live" | "beta" | "planned";
+export function portfolioReadiness(product: CatalogueProduct): PortfolioReadiness {
+  if (product.status === "live" && product.launch) return "live";
+  if (product.status === "beta" && product.launch?.scope !== "login-page") return "beta";
+  return "planned";
+}
+export function portfolioLabel(product: CatalogueProduct) {
+  const state = portfolioReadiness(product);
+  if (state === "live") return product.category === "Sister Projects" ? "Live website" : "Live";
+  if (state === "beta") return product.launch ? "Public beta" : "Restricted preview";
+  return "In development";
+}
 export function productAction(product: CatalogueProduct) {
   if (
     (product.status === "live" || product.status === "beta") &&
     product.launch
   )
     return {
-      label: product.status === "beta" ? "Open Beta" : "Open Application",
+      label: product.launch.scope === "login-page" ? "Open Sign-in" : product.status === "beta" ? "Open Beta" : "Open Application",
       href: product.launch.url,
       external: true,
     };
+  if (product.status === "beta" && !product.launch) return { label: "Enquire about preview", href: product.support, external: false };
   if (product.status === "planned")
     return { label: "View Roadmap", href: "/roadmap", external: false };
   if (product.status === "coming-soon")
@@ -185,7 +199,7 @@ export function filterCatalogue(
           .includes(query)) &&
       (!filters.category || p.category === filters.category) &&
       (!filters.platform || p.platforms.includes(filters.platform)) &&
-      (!filters.status || p.status === filters.status) &&
+      (!filters.status || portfolioReadiness(p) === (filters.status === "coming-soon" ? "planned" : filters.status)) &&
       (!filters.pricing || p.pricing === filters.pricing),
   );
 }

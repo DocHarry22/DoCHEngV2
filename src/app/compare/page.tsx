@@ -1,3 +1,4 @@
+import { portfolioLabel } from "@/lib/catalogue";
 import Link from "next/link";
 import { Section } from "@/components/ui/section";
 import { Card } from "@/components/ui/card";
@@ -77,7 +78,7 @@ export default async function Compare({
                 </div>
                 <div>
                   <dt className="font-semibold">Status</dt>
-                  <dd>{product.status.replaceAll("-", " ")}</dd>
+                  <dd>{portfolioLabel(product)}</dd>
                 </div>
                 <div>
                   <dt className="font-semibold">Platforms</dt>

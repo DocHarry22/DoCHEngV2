@@ -22,7 +22,7 @@ describe("published app marketplace", () => {
       ),
     ).not.toBeInTheDocument();
     expect(
-      screen.getAllByRole("link", { name: "Open Beta" })[0],
+      screen.getByRole("link", { name: "Open Sign-in" }),
     ).toHaveAttribute("href", "https://docheng-desk2.vercel.app/login");
   });
   it("searches, filters, resets and compares actual products", async () => {
@@ -39,12 +39,12 @@ describe("published app marketplace", () => {
     await user.click(screen.getByRole("button", { name: "Reset filters" }));
     await user.selectOptions(
       screen.getByLabelText("Release status"),
-      "coming-soon",
+      "planned",
     );
     expect(
-      screen.getByRole("link", { name: "DoCHEng Compass" }),
+      screen.getByRole("link", { name: "DoCHora" }),
     ).toBeInTheDocument();
-    expect(location.search).toContain("status=coming-soon");
+    expect(location.search).toContain("status=planned");
     await user.click(screen.getByRole("button", { name: "Reset filters" }));
     await user.click(
       screen.getByRole("checkbox", { name: "Compare DoCHEng Desk" }),
@@ -57,6 +57,7 @@ describe("published app marketplace", () => {
     await user.selectOptions(screen.getByLabelText("Pricing"), "free");
     expect(screen.getByRole("link", { name: "DoCHEng Resume" })).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "DoCHEng Desk" })).not.toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent("1 applications");
+    expect(screen.getByRole("link", { name: "DoCHEng Engineering Workbench" })).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("2 applications");
   });
 });

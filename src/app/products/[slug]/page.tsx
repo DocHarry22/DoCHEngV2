@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { publishedCatalogue } from "@/lib/server/catalogue";
-import { productAction } from "@/lib/catalogue";
+import { productAction, portfolioLabel } from "@/lib/catalogue";
 import { ProductIcon } from "@/components/apps/product-icon";
 import { ScreenshotGallery } from "@/components/apps/screenshot-gallery";
 import { Section } from "@/components/ui/section";
@@ -60,7 +60,7 @@ export default async function Product({ params }: Props) {
         <div className="space-y-5">
           <ProductIcon slug={product.icon} imageUrl={product.logoUrl} />
           <p className="eyebrow">
-            {product.category} · {product.status.replaceAll("-", " ")}
+            {product.category} · {portfolioLabel(product)}
           </p>
           <h1 className="text-4xl font-semibold sm:text-6xl">{product.name}</h1>
           <p className="text-xl leading-relaxed text-[var(--text-subtle)]">
@@ -101,7 +101,7 @@ export default async function Product({ params }: Props) {
             {product.launch
               ? "Public entry page checked " +
                 product.launch.checkedAt +
-                ". This does not establish full workflow readiness."
+                ". " + product.launch.scope + " Entry verification is not full workflow acceptance."
               : "No public launch URL has been verified."}
           </p>
           <p className="text-sm">

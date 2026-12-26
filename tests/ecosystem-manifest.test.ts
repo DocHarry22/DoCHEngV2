@@ -5,7 +5,7 @@ import {
   getAppPrimaryAction,
   validateEcosystemManifest,
 } from "@/lib/ecosystem-manifest";
-import { baseCatalogue, productAction } from "@/lib/catalogue";
+import { baseCatalogue, productAction, portfolioReadiness, portfolioLabel } from "@/lib/catalogue";
 import { distributionBuilds } from "@/lib/distribution-content";
 describe("verified registry policy", () => {
   it("uses unique published identifiers and complete metadata", () => {
@@ -16,8 +16,8 @@ describe("verified registry policy", () => {
     for (const p of baseCatalogue) {
       expect(p.description.length).toBeGreaterThan(40);
       expect(p.features.length).toBeGreaterThan(0);
-      expect(p.platforms).toContain("Web");
-      expect(p.pricing).toBe(p.slug === "resume" ? "free" : "unconfirmed");
+      expect(p.platforms.length).toBeGreaterThan(0);
+      expect(p.pricing).toBe(["resume", "engineering-workbench"].includes(p.slug) ? "free" : "unconfirmed");
     }
   });
   it("never publishes internal entries or private workspace records", () => {
@@ -39,11 +39,27 @@ describe("verified registry policy", () => {
       getAppPrimaryAction({ ...desk, verifiedWeb: undefined }).external,
     ).not.toBe(true);
     const compass = baseCatalogue.find((p) => p.slug === "compass")!;
-    expect(productAction(compass).external).toBe(false);
-    expect(productAction(compass).label).toBe("Join Waitlist");
-    expect(productAction({ ...compass, status: "planned" }).label).toBe(
+    expect(productAction(compass).external).toBe(true);
+    expect(productAction(compass).href).toBe("https://coursecompass-sa.thletsholo2.chatgpt.site");
+    expect(portfolioReadiness(compass)).toBe("beta");
+    expect(productAction({ ...compass, status: "planned", launch: undefined }).label).toBe(
       "View Roadmap",
     );
+  });
+  it("separates live sites, usable previews and development without exposing private URLs", () => {
+    const get = (slug: string) => baseCatalogue.find((p) => p.slug === slug)!;
+    expect(portfolioLabel(get("desk"))).toBe("In development");
+    expect(productAction(get("desk")).label).toBe("Open Sign-in");
+    expect(portfolioLabel(get("water-nest"))).toBe("Live website");
+    expect(productAction(get("thasi-etoile")).href).toBe("https://thasi.shop/");
+    expect(portfolioLabel(get("dochclips"))).toBe("Restricted preview");
+    expect(portfolioReadiness(get("dochora"))).toBe("planned");
+    for (const slug of ["dochclips", "nexus", "dochora", "dochraft", "ceiling-studio", "doch-diop", "flowstate", "rainrun-kalahari", "rule-vault"]) {
+      expect(get(slug).launch).toBeUndefined();
+      expect(get(slug).releases).toEqual([]);
+      expect(productAction(get(slug)).external).toBe(false);
+    }
+    expect(baseCatalogue.filter(p => portfolioReadiness(p) === "live").length).toBe(3);
   });
   it("does not advertise nonexistent installers", () => {
     expect(distributionBuilds).toEqual([]);

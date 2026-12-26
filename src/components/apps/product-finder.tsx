@@ -1,4 +1,6 @@
 "use client";
+
+import { portfolioLabel } from "@/lib/catalogue";
 import { useState } from "react";
 import Link from "next/link";
 import type { CatalogueProduct } from "@/lib/catalogue";
@@ -115,7 +117,7 @@ export function ProductFinder({ products }: { products: CatalogueProduct[] }) {
               </Link>{" "}
               — {p.summary}{" "}
               <span className="text-sm">
-                ({p.status};{" "}
+                ({portfolioLabel(p)};{" "}
                 {p.pricing === "unconfirmed" ? "pricing unverified" : p.pricing}
                 )
               </span>

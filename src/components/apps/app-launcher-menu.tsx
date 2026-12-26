@@ -93,10 +93,7 @@ export function AppLauncherMenu({
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span>{app.name}</span>
-                    <AppStatusBadge
-                      status={app.status}
-                      className="text-[9px]"
-                    />
+                    {app.verifiedWeb?.scope === "login-page" ? <span className="status-pill text-[9px]">Sign-in only</span> : <AppStatusBadge status={app.status} className="text-[9px]" />}
                   </div>
                   <p className="mt-0.5 text-xs text-[var(--text-muted)]">
                     {app.subdomain ?? "Route in parent site"}
@@ -165,7 +162,7 @@ export function AppLauncherMenu({
                 <p className="text-sm font-semibold text-[var(--text-main)]">
                   {app.name}
                 </p>
-                <AppStatusBadge status={app.status} className="text-[9px]" />
+                {app.verifiedWeb?.scope === "login-page" ? <span className="status-pill text-[9px]">Sign-in only</span> : <AppStatusBadge status={app.status} className="text-[9px]" />}
               </div>
               <p className="mt-0.5 line-clamp-2 text-[11px] text-[var(--text-subtle)]">
                 {app.shortDescription}

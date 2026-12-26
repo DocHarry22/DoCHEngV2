@@ -75,9 +75,9 @@ test("public routes, catalogue filters and responsive layout", async ({
   await page.getByRole("button", { name: "Reset filters" }).click();
   await page
     .getByLabel("Release status", { exact: true })
-    .selectOption("coming-soon");
+    .selectOption("planned");
   await expect(
-    page.getByRole("link", { name: "DoCHEng Compass", exact: true }),
+    page.getByRole("link", { name: "DoCHora", exact: true }),
   ).toBeVisible();
   const mobileToggle = page.getByRole("button", {name: "Toggle navigation menu"});
   if (await mobileToggle.isVisible()) {

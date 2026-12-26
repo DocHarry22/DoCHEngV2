@@ -76,7 +76,7 @@ const pricingDetailBySlug: Record<
     bestFor:
       "STEM learners and advisors planning academic pathways and milestones.",
     planNote:
-      "Proposed student and advisor plans await a verified launch and pricing approval.",
+      "The public pilot is available; DoCHEng plan amounts are proposals only, not current purchasable CourseCompass offers.",
     notableFeatures: [
       "Program and requirement planning",
       "Multi-student advisor views",
@@ -148,7 +148,7 @@ export const pricingFaq = [
   {
     question: "Are Desktop and Android included together?",
     answer:
-      "Most active branches support both platforms under one product access path. Launch-stage products may phase platform support in steps.",
+      "Web, Android and desktop availability are assessed separately. Check the downloads centre for verified installers; no native access is implied by a web listing.",
   },
   {
     question: "What happens when pricing changes in future releases?",

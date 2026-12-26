@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { publishedCatalogue } from "@/lib/server/catalogue";
-import { categories, productAction } from "@/lib/catalogue";
+import { categories, productAction, portfolioReadiness, portfolioLabel } from "@/lib/catalogue";
 import { engineeringTools } from "@/lib/engineering-tools";
 import { Section } from "@/components/ui/section";
 import { Card } from "@/components/ui/card";
@@ -77,7 +77,7 @@ export default function Home() {
                     {p.name.replace("DoCHEng ", "")}
                   </p>
                   <p className="mt-2 font-mono text-[9px] uppercase text-[var(--text-muted)]">
-                    {p.status.replaceAll("-", " ")}
+                    {portfolioLabel(p)}
                   </p>
                 </Link>
               ))}
@@ -104,9 +104,8 @@ export default function Home() {
           </Link>
         </div>
         <div className="grid gap-5 md:grid-cols-3">
-          {products
-            .filter((p) => p.category !== "Sister Projects")
-            .slice(0, 3)
+          {["live", "beta", "planned"]
+            .flatMap((status) => products.filter((p) => p.category !== "Sister Projects" && portfolioReadiness(p) === status).slice(0, 2))
             .map((p) => {
               const action = productAction(p);
               return (
@@ -114,7 +113,7 @@ export default function Home() {
                   <div className="flex items-start justify-between gap-3">
                     <ProductIcon slug={p.icon} imageUrl={p.logoUrl} />
                     <span className="status-pill">
-                      {p.status.replaceAll("-", " ")}
+                      {portfolioLabel(p)}
                     </span>
                   </div>
                   <h3 className="text-2xl font-semibold">{p.name}</h3>
@@ -143,6 +142,22 @@ export default function Home() {
                 </Card>
               );
             })}
+        </div>
+      </Section>
+      <Section className="space-y-5 py-10">
+        <p className="eyebrow">Explore by release readiness</p>
+        <div className="grid gap-4 sm:grid-cols-3">
+          {([
+            ["live", "Live and production channels", "Published tools and independent websites"],
+            ["beta", "Usable previews", "Public beta or restricted testing access"],
+            ["planned", "In development", "Not ready for public use"],
+          ] as const).map(([state, title, description]) => (
+            <Link key={state} href={"/apps?status=" + state} className="market-card block rounded-2xl border border-[var(--border-subtle)] p-5">
+              <span className="eyebrow">{products.filter((p) => portfolioReadiness(p) === state).length} products</span>
+              <h3 className="mt-3 text-xl font-semibold">{title}</h3>
+              <p className="mt-3 text-sm text-[var(--text-subtle)]">{description}</p>
+            </Link>
+          ))}
         </div>
       </Section>
       <Section className="space-y-7 py-12">
