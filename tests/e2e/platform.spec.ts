@@ -23,6 +23,7 @@ test("public routes, catalogue filters and responsive layout", async ({
     "/products/resume",
     "/products/paperplane",
     "/products/apologia-sancta",
+    "/products/docheng-accounts",
     "/downloads",
     "/pricing",
     "/support",
@@ -52,6 +53,12 @@ test("public routes, catalogue filters and responsive layout", async ({
       await expect(page.getByRole("link", { name: "Request early access", exact: true })).toHaveAttribute("href", "/support?product=paperplane#contact-form");
       await page.getByRole("button", { name: "Next screenshot", exact: true }).click();
       await expect(page.getByRole("img", { name: /Organize a fictional three-page/ })).toBeVisible();
+    }
+    if (path === "/apps" || path === "/products/docheng-accounts") {
+      await expect(page.getByRole("link", { name: "Download Windows preview 0.3.0", exact: true })).toHaveAttribute("href", "https://github.com/DocHarry22/docheng-accounts-releases/releases/download/v0.3.0/DoCHEngAccounts-0.3.0-Setup.msi");
+    }
+    if (path === "/apps" || path === "/products/apologia-sancta") {
+      await expect(page.getByRole("link", { name: "Download Android preview 1.0.3", exact: true })).toHaveAttribute("href", "https://github.com/DocHarry22/apologiasancta-ui/releases/download/android-v1.0.3/apologia-sancta.apk");
     }
     if (path === "/products/apologia-sancta") {
       await expect(page.getByRole("heading", { name: "Apologia Sancta", exact: true })).toBeVisible();

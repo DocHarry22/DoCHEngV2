@@ -21,7 +21,7 @@ it("withdraws unverifiable installers and preserves product anchors", () => {
     "https://github.com/DocHarry22/apologiasancta-ui/releases/download/android-v1.0.3/apologia-sancta.apk",
   );
   expect(
-    screen.queryByRole("link", { name: "Download for Windows" }),
-  ).not.toBeInTheDocument();
+    screen.getByRole("link", { name: "Download for Windows" }),
+  ).toHaveAttribute("href", "https://github.com/DocHarry22/docheng-accounts-releases/releases/download/v0.3.0/DoCHEngAccounts-0.3.0-Setup.msi");
   expect(screen.queryByText(/v2\.4\.1/)).not.toBeInTheDocument();
 });

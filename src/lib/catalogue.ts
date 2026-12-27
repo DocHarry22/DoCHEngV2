@@ -146,6 +146,31 @@ export const baseCatalogue: CatalogueProduct[] = [
   ...product,
   screenshots: productPreviews[product.slug] ?? product.screenshots,
 }));
+/** Only explicitly public, intact release records can provide guest download CTAs. */
+export function publicReleaseDownloads(product: CatalogueProduct) {
+  if (product.visibility !== "public") return [];
+  return product.releases.flatMap((release) => {
+    if (release.access !== "public" || !/^[a-f0-9]{64}$/i.test(release.sha256) ||
+        !Number.isSafeInteger(release.bytes) || release.bytes <= 0 ||
+        !/^[a-zA-Z0-9._-]+$/.test(release.fileName) ||
+        !/^[-a-zA-Z0-9]+$/.test(release.id) ||
+        !["stable", "beta", "preview"].includes(release.channel) ||
+        !["Windows", "Android"].includes(release.platform)) return [];
+    if (release.platform === "Android" ? !/\.apk$/i.test(release.fileName) : !/\.(msi|exe)$/i.test(release.fileName)) return [];
+    if (release.externalUrl) {
+      try {
+        const url = new URL(release.externalUrl);
+        if (url.protocol !== "https:" || url.username || url.password) return [];
+      } catch { return []; }
+    }
+    return [{
+      release,
+      href: release.externalUrl ?? "/api/downloads/" + release.id,
+      external: !!release.externalUrl,
+      label: "Download " + release.platform + (release.channel === "stable" ? "" : " " + release.channel) + " " + release.version,
+    }];
+  });
+}
 export type PortfolioReadiness = "live" | "beta" | "planned";
 export function portfolioReadiness(product: CatalogueProduct): PortfolioReadiness {
   if (product.status === "live" && product.launch) return "live";
@@ -155,7 +180,7 @@ export function portfolioReadiness(product: CatalogueProduct): PortfolioReadines
 export function portfolioLabel(product: CatalogueProduct) {
   const state = portfolioReadiness(product);
   if (state === "live") return product.category === "Sister Projects" ? "Live website" : "Live";
-  if (state === "beta") return product.launch ? "Public beta" : "Restricted preview";
+  if (state === "beta") return product.launch ? "Public beta" : publicReleaseDownloads(product).length ? "Public installer preview" : "Restricted preview";
   return "In development";
 }
 export function productAction(product: CatalogueProduct) {
@@ -168,6 +193,8 @@ export function productAction(product: CatalogueProduct) {
       href: product.launch.url,
       external: true,
     };
+  const download = publicReleaseDownloads(product)[0];
+  if (product.status === "beta" && !product.launch && download) return { label: download.label, href: download.href, external: download.external };
   if (product.status === "beta" && !product.launch) return { label: "Enquire about preview", href: product.support, external: false };
   if (product.status === "planned")
     return { label: "View Roadmap", href: "/roadmap", external: false };

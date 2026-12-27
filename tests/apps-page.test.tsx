@@ -25,6 +25,13 @@ describe("published app marketplace", () => {
       screen.getByRole("link", { name: "Open Sign-in" }),
     ).toHaveAttribute("href", "https://docheng-desk2.vercel.app/login");
   });
+  it("links directly to verified public downloads and leaves restricted previews private", () => {
+    render(<Apps />);
+    expect(screen.getByRole("link", { name: "Download Android preview 1.0.3" })).toHaveAttribute("href", "https://github.com/DocHarry22/apologiasancta-ui/releases/download/android-v1.0.3/apologia-sancta.apk");
+    expect(screen.getByRole("link", { name: "Download Windows preview 0.3.0" })).toHaveAttribute("href", "https://github.com/DocHarry22/docheng-accounts-releases/releases/download/v0.3.0/DoCHEngAccounts-0.3.0-Setup.msi");
+    expect(screen.getAllByRole("link", { name: /^Download (Android|Windows)/ })).toHaveLength(2);
+    expect(screen.getByText("Public installer preview")).toBeInTheDocument();
+  });
   it("searches, filters, resets and compares actual products", async () => {
     const user = userEvent.setup();
     render(<Apps />);

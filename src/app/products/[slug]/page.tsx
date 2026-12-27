@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { publishedCatalogue } from "@/lib/server/catalogue";
-import { productAction, portfolioLabel } from "@/lib/catalogue";
+import { productAction, portfolioLabel, publicReleaseDownloads } from "@/lib/catalogue";
 import { ProductIcon } from "@/components/apps/product-icon";
 import { ScreenshotGallery } from "@/components/apps/screenshot-gallery";
 import { Section } from "@/components/ui/section";
@@ -36,6 +36,7 @@ export default async function Product({ params }: Props) {
   if (slug === "paperplane") return <PaperplaneProductPage product={product} />;
   if (slug === "apologia-sancta") return <ApologiaProductPage product={product} />;
   const action = productAction(product);
+  const downloads = publicReleaseDownloads(product);
   const schema = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -75,6 +76,7 @@ export default async function Product({ params }: Props) {
             >
               {action.label}
             </a>
+            {downloads.filter((download) => download.href !== action.href).map((download) => <a key={download.release.id} className="text-link self-center" href={download.href} target={download.external ? "_blank" : undefined} rel={download.external ? "noopener noreferrer" : undefined}>{download.label}</a>)}
             <Link
               className="text-link self-center"
               href={product.documentation}
@@ -105,8 +107,8 @@ export default async function Product({ params }: Props) {
               : "No public launch URL has been verified."}
           </p>
           <p className="text-sm">
-            {product.releases.length
-              ? product.releases.length + " verified releases"
+            {downloads.length
+              ? downloads.length + " verified public release files"
               : "No verified Windows or Android installer"}
           </p>
         </Card>

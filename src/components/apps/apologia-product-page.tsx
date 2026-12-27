@@ -1,12 +1,13 @@
 import Link from "next/link";
-import type { CatalogueProduct } from "@/lib/catalogue";
+import { publicReleaseDownloads, type CatalogueProduct } from "@/lib/catalogue";
 import { apologiaAppUrl, apologiaAvailability, apologiaFaq, apologiaFeatures, apologiaGraphUrl } from "@/lib/apologia-content";
 import { ScreenshotGallery } from "@/components/apps/screenshot-gallery";
 import { Card } from "@/components/ui/card";
 import { Section } from "@/components/ui/section";
 
 export function ApologiaProductPage({ product }: { product: CatalogueProduct }) {
-  const android = product.releases.find((release) => release.platform === "Android");
+  const androidDownload = publicReleaseDownloads(product).find(({ release }) => release.platform === "Android");
+  const android = androidDownload?.release;
   const schema = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -32,6 +33,7 @@ export function ApologiaProductPage({ product }: { product: CatalogueProduct }) 
           <p className="max-w-2xl text-lg leading-relaxed text-[var(--text-subtle)]">{product.summary}</p>
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <a className="action-button" href={apologiaAppUrl + "/"} target="_blank" rel="noopener noreferrer">Open Apologia Sancta</a>
+            {androidDownload ? <a className="text-link" href={androidDownload.href} target={androidDownload.external ? "_blank" : undefined} rel={androidDownload.external ? "noopener noreferrer" : undefined}>{androidDownload.label}</a> : null}
             <a className="text-link" href={apologiaGraphUrl + "/graph"} target="_blank" rel="noopener noreferrer">Explore the 3D Galaxy →</a>
           </div>
           <p className="text-sm leading-relaxed text-[var(--text-subtle)]">Web, installable web app and Android preview · Catholic lens with attributed comparative perspectives</p>

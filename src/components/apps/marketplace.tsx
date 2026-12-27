@@ -5,6 +5,7 @@ import {
   type CatalogueProduct,
   filterCatalogue,
   productAction,
+  publicReleaseDownloads,
   portfolioReadiness,
   portfolioLabel,
   categories,
@@ -92,7 +93,7 @@ export function Marketplace({ products }: { products: CatalogueProduct[] }) {
                 <p className="flex-1 text-sm leading-relaxed text-[var(--text-subtle)]">
                   {p.summary}
                 </p>
-                {p.launch ? <p className="text-xs text-[var(--text-muted)]">Entry checked {p.launch.checkedAt}. {p.launch.scope}</p> : <p className="text-xs text-[var(--text-muted)]">No verified public launch link.</p>}
+                {p.launch ? <p className="text-xs text-[var(--text-muted)]">Entry checked {p.launch.checkedAt}. {p.launch.scope}</p> : <p className="text-xs text-[var(--text-muted)]">No verified public web launch link.</p>}
                 <div className="flex flex-wrap gap-2">
                   {p.platforms.map((platform) => (
                     <span className="status-pill" key={platform}>
@@ -116,6 +117,7 @@ export function Marketplace({ products }: { products: CatalogueProduct[] }) {
                   >
                     {action.label}
                   </a>
+                  {publicReleaseDownloads(p).filter((download) => download.href !== action.href).map((download) => <a key={download.release.id} className="text-link self-center" href={download.href} target={download.external ? "_blank" : undefined} rel={download.external ? "noopener noreferrer" : undefined}>{download.label}</a>)}
                   <Link
                     className="text-link self-center"
                     href={`/products/${p.slug}`}

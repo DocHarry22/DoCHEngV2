@@ -5,7 +5,7 @@ import {
   getAppPrimaryAction,
   validateEcosystemManifest,
 } from "@/lib/ecosystem-manifest";
-import { baseCatalogue, productAction, portfolioReadiness, portfolioLabel } from "@/lib/catalogue";
+import { baseCatalogue, productAction, portfolioReadiness, portfolioLabel, publicReleaseDownloads } from "@/lib/catalogue";
 import { distributionBuilds } from "@/lib/distribution-content";
 describe("verified registry policy", () => {
   it("uses unique published identifiers and complete metadata", () => {
@@ -65,11 +65,18 @@ describe("verified registry policy", () => {
     expect(distributionBuilds).toEqual([]);
     expect(
       baseCatalogue
-        .filter((p) => p.category !== "Sister Projects")
+        .filter((p) => p.category !== "Sister Projects" && p.slug !== "docheng-accounts")
         .every((p) => p.releases.length === 0),
     ).toBe(true);
     const release = baseCatalogue.find((p) => p.slug === "apologia-sancta")!
       .releases[0];
+    const accounts = baseCatalogue.find(p => p.slug === "docheng-accounts")!;
+    expect(portfolioLabel(accounts)).toBe("Public installer preview");
+    expect(publicReleaseDownloads(accounts)[0].release.sha256).toBe("43fd25e1e92b919bbb863d46bbdfc34c4229121d46cf5327108b3f493b0e055a");
+    for (const access of ["paid", "account"] as const) expect(publicReleaseDownloads({...accounts, releases: accounts.releases.map(r => ({...r, access}))})).toEqual([]);
+    expect(publicReleaseDownloads({...accounts, visibility: "internal"})).toEqual([]);
+    expect(publicReleaseDownloads({...accounts, releases: [{...accounts.releases[0], externalUrl: "javascript:alert(1)"}]})).toEqual([]);
+    expect(publicReleaseDownloads({...accounts, releases: [{...accounts.releases[0], sha256: "bad"}]})).toEqual([]);
     expect(release.channel).toBe("preview");
     expect(release.sha256).toMatch(/^[a-f0-9]{64}$/);
   });

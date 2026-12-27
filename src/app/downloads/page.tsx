@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { publishedCatalogue } from "@/lib/server/catalogue";
+import { publicReleaseDownloads } from "@/lib/catalogue";
 import { Section } from "@/components/ui/section";
 import { Card } from "@/components/ui/card";
 export const dynamic = "force-dynamic";
@@ -24,7 +25,7 @@ export default function Downloads() {
       </p>
       {!products
         .filter((p) => ["desk", "resume", "compass"].includes(p.slug))
-        .some((p) => p.releases.length) ? (
+        .some((p) => publicReleaseDownloads(p).length) ? (
         <Card className="space-y-4">
           <h2 className="text-2xl font-semibold">
             Core DoCHEng installers are not yet verified
@@ -48,8 +49,8 @@ export default function Downloads() {
       {products.map((p) => (
         <section id={p.slug} key={p.id} className="scroll-mt-24 space-y-4">
           <h2 className="text-2xl font-semibold">{p.name}</h2>
-          {p.releases.length ? (
-            p.releases.map((r) => (
+          {publicReleaseDownloads(p).length ? (
+            publicReleaseDownloads(p).map(({ release: r, href, external }) => (
               <Card key={r.id} className="space-y-3">
                 <h3 className="text-xl font-semibold">
                   {r.version} · {r.platform}
@@ -67,9 +68,9 @@ export default function Downloads() {
                 </p>
                 <a
                   className="action-button"
-                  href={r.externalUrl ?? "/api/downloads/" + r.id}
-                  target={r.externalUrl ? "_blank" : undefined}
-                  rel={r.externalUrl ? "noopener noreferrer" : undefined}
+                  href={href}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer" : undefined}
                 >
                   Download for {r.platform}
                 </a>
