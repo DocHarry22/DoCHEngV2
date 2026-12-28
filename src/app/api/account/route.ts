@@ -17,7 +17,7 @@ import {
   rateLimit,
 } from "@/lib/server/security";
 import { queueMail } from "@/lib/server/mail";
-import { publishedCatalogue } from "@/lib/server/catalogue";
+import { catalogueWithPublicReleaseFeed } from "@/lib/server/public-release-feed";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export async function GET() {
@@ -26,7 +26,7 @@ export async function GET() {
     const id = session.user!.id;
     return apiResponse({
       session,
-      products: publishedCatalogue(),
+      products: await catalogueWithPublicReleaseFeed(),
       tickets: rows(
         "SELECT id,enquiry_type,product,status,created_at FROM tickets WHERE user_id=? ORDER BY created_at DESC LIMIT 100",
         id,

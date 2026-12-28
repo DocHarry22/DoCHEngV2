@@ -1,6 +1,6 @@
 import { Marketplace } from "@/components/apps/marketplace";
 import { Section } from "@/components/ui/section";
-import { publishedCatalogue } from "@/lib/server/catalogue";
+import { catalogueWithPublicReleaseFeed } from "@/lib/server/public-release-feed";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
@@ -10,7 +10,7 @@ export const metadata = {
   alternates: { canonical: "/products" },
 };
 
-export default function ProductsPage() {
+export default async function ProductsPage() {
   return (
     <Section className="scroll-mt-24 pb-16 pt-14 sm:pt-20">
       <div>
@@ -25,7 +25,7 @@ export default function ProductsPage() {
       </div>
 
       <div className="mt-8">
-        <Marketplace products={publishedCatalogue()} />
+        <Marketplace products={await catalogueWithPublicReleaseFeed()} />
       </div>
     </Section>
   );

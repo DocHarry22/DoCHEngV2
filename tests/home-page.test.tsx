@@ -5,8 +5,8 @@ vi.mock("@/lib/server/catalogue", () => ({
   publishedCatalogue: () => baseCatalogue,
 }));
 import Home from "@/app/page";
-it("preserves the brand tree and connects real applications and engineering tools", () => {
-  render(<Home />);
+it("preserves the brand tree and connects real applications and engineering tools", async () => {
+  render(await Home());
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
     "Curiosity",
   );

@@ -5,8 +5,8 @@ vi.mock("@/lib/server/catalogue", () => ({
   publishedCatalogue: () => baseCatalogue,
 }));
 import Downloads from "@/app/downloads/page";
-it("withdraws unverifiable installers and preserves product anchors", () => {
-  const { container } = render(<Downloads />);
+it("withdraws unverifiable installers and preserves product anchors", async () => {
+  const { container } = render(await Downloads());
   expect(
     screen.getByRole("heading", {
       name: "Core DoCHEng installers are not yet verified",

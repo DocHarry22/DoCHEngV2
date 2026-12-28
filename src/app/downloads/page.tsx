@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { publishedCatalogue } from "@/lib/server/catalogue";
+import { catalogueWithPublicReleaseFeed, releaseFeedSources } from "@/lib/server/public-release-feed";
 import { publicReleaseDownloads } from "@/lib/catalogue";
 import { Section } from "@/components/ui/section";
 import { Card } from "@/components/ui/card";
@@ -10,8 +10,8 @@ export const metadata = {
     "Verified DoCHEng release files, SHA-256 checksums, system requirements and installation guidance.",
   alternates: { canonical: "/downloads" },
 };
-export default function Downloads() {
-  const products = publishedCatalogue();
+export default async function Downloads() {
+  const products = await catalogueWithPublicReleaseFeed();
   return (
     <Section className="space-y-8 py-16">
       <p className="eyebrow">Software distribution</p>
@@ -23,6 +23,7 @@ export default function Downloads() {
         release notes. Web availability is separate from Windows and Android
         installer availability.
       </p>
+      <Card className="space-y-3"><h2 className="text-xl font-semibold">Automatic release checks</h2><p className="text-sm leading-relaxed text-[var(--text-subtle)]">This centre automatically checks approved public publisher feeds on site visits, at most once an hour when healthy. New public installer versions must pass file integrity and platform identity checks before appearing. Private builds and unsigned or incompatible Android releases are not published automatically.</p></Card>
       {!products
         .filter((p) => ["desk", "resume", "compass"].includes(p.slug))
         .some((p) => publicReleaseDownloads(p).length) ? (
@@ -31,10 +32,7 @@ export default function Downloads() {
             Core DoCHEng installers are not yet verified
           </h2>
           <p className="leading-relaxed text-[var(--text-subtle)]">
-            The repository release collections checked for Desk, Resume and
-            Paperplane do not contain downloadable releases. Previously
-            displayed installer versions have been withdrawn until actual files
-            can be verified.
+            Desk, CareerForge and CourseCompass do not have verified native installers in this centre. Their verified web-access links remain available on their product pages.
           </p>
           <div className="flex flex-wrap gap-4">
             <Link className="text-link" href="/apps">
@@ -49,6 +47,7 @@ export default function Downloads() {
       {products.map((p) => (
         <section id={p.slug} key={p.id} className="scroll-mt-24 space-y-4">
           <h2 className="text-2xl font-semibold">{p.name}</h2>
+          {releaseFeedSources.some(source => source.slug === p.slug) ? <p className="text-sm text-[var(--text-subtle)]">{p.releaseFeed ? (p.releaseFeed.state === "checked" ? "Publisher feed checked " + p.releaseFeed.checkedAt.slice(0,16).replace("T"," ") + " UTC." : p.releaseFeed.state === "withdrawn" ? "No eligible public release currently listed by the publisher." : "Publisher check pending or unavailable. Showing only the last verified eligible release when retained.") : "Automatic publisher check queued. Showing previously verified files."}</p> : null}
           {publicReleaseDownloads(p).length ? (
             publicReleaseDownloads(p).map(({ release: r, href, external }) => (
               <Card key={r.id} className="space-y-3">
@@ -89,7 +88,7 @@ export default function Downloads() {
           ) : (
             <p className="text-sm text-[var(--text-subtle)]">
               No Windows or Android installer has been independently verified
-              for this product.
+              for this product.{" "}<Link className="text-link" href={p.launch ? "/products/"+p.slug : p.support}>{p.launch ? "View web access" : "Ask about release access"}</Link>
             </p>
           )}
         </section>

@@ -2,7 +2,7 @@ import { portfolioLabel } from "@/lib/catalogue";
 import Link from "next/link";
 import { Section } from "@/components/ui/section";
 import { Card } from "@/components/ui/card";
-import { publishedCatalogue } from "@/lib/server/catalogue";
+import { catalogueWithPublicReleaseFeed } from "@/lib/server/public-release-feed";
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Compare applications",
@@ -16,7 +16,7 @@ export default async function Compare({
   searchParams: Promise<{ product?: string | string[] }>;
 }) {
   const params = await searchParams;
-  const catalogue = publishedCatalogue();
+  const catalogue = await catalogueWithPublicReleaseFeed();
   const values =
     typeof params.product === "string"
       ? [params.product]

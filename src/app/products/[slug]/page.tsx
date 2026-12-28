@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { publishedCatalogue } from "@/lib/server/catalogue";
+import { catalogueWithPublicReleaseFeed } from "@/lib/server/public-release-feed";
 import { productAction, portfolioLabel, publicReleaseDownloads } from "@/lib/catalogue";
 import { ProductIcon } from "@/components/apps/product-icon";
 import { ScreenshotGallery } from "@/components/apps/screenshot-gallery";
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: Props) {
 }
 export default async function Product({ params }: Props) {
   const { slug } = await params;
-  const catalogue = publishedCatalogue();
+  const catalogue = await catalogueWithPublicReleaseFeed();
   const product = catalogue.find((p) => p.slug === slug);
   if (!product) notFound();
   if (slug === "resume") return <ResumeProductPage product={product} />;

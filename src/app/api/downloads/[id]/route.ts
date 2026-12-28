@@ -1,4 +1,4 @@
-import { publishedCatalogue } from "@/lib/server/catalogue";
+import { catalogueWithPublicReleaseFeed } from "@/lib/server/public-release-feed";
 import { requireUser } from "@/lib/server/auth";
 import { hashFile, storagePath } from "@/lib/server/files";
 import { createReadStream } from "node:fs";
@@ -12,7 +12,7 @@ export async function GET(
 ) {
   try {
     const { id } = await params;
-    const product = publishedCatalogue().find((p) =>
+    const product = (await catalogueWithPublicReleaseFeed()).find((p) =>
       p.releases.some((r) => r.id === id),
     );
     const release = product?.releases.find((r) => r.id === id);

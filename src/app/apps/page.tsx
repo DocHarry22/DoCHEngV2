@@ -1,6 +1,6 @@
 import { Marketplace } from "@/components/apps/marketplace";
 import { Section } from "@/components/ui/section";
-import { publishedCatalogue } from "@/lib/server/catalogue";
+import { catalogueWithPublicReleaseFeed } from "@/lib/server/public-release-feed";
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Apps Hub",
@@ -8,7 +8,7 @@ export const metadata = {
     "Discover DoCHEng software for research, documents and technical careers. Compare real availability, platforms and access.",
   alternates: { canonical: "/apps" },
 };
-export default function Apps() {
+export default async function Apps() {
   return (
     <>
       <Section className="ecosystem-hero pb-8 pt-16">
@@ -24,7 +24,7 @@ export default function Apps() {
         </p>
       </Section>
       <Section className="pb-20 pt-8">
-        <Marketplace products={publishedCatalogue()} />
+        <Marketplace products={await catalogueWithPublicReleaseFeed()} />
       </Section>
     </>
   );

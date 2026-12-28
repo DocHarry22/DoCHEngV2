@@ -50,6 +50,7 @@ export type CatalogueProduct = {
   releaseNotes: string;
   releases: Release[];
   logoUrl?: string;
+  releaseFeed?: { checkedAt: string; state: "checked" | "pending" | "withdrawn" };
 };
 const details: Record<
   string,

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { publishedCatalogue } from "@/lib/server/catalogue";
+import { catalogueWithPublicReleaseFeed } from "@/lib/server/public-release-feed";
 import { categories, productAction, portfolioReadiness, portfolioLabel } from "@/lib/catalogue";
 import { engineeringTools } from "@/lib/engineering-tools";
 import { Section } from "@/components/ui/section";
@@ -15,8 +15,8 @@ export const metadata = {
     "Purposeful software for engineering, research, documents and technical careers. Explore DoCHEng apps and free engineering tools.",
   alternates: { canonical: "/" },
 };
-export default function Home() {
-  const products = publishedCatalogue();
+export default async function Home() {
+  const products = await catalogueWithPublicReleaseFeed();
   return (
     <>
       <Section id="home" className="ecosystem-hero pb-12 pt-16 sm:pt-24">
