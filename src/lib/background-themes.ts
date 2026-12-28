@@ -3,7 +3,8 @@ export type BackgroundThemeId =
   | "observatory-grid"
   | "nebula-soft"
   | "signal-field"
-  | "minimal-deep-space";
+  | "minimal-deep-space"
+  | "monochrome";
 
 export type BackgroundMode = "light" | "dark";
 
@@ -34,6 +35,33 @@ export const backgroundThemeStorageKey = "docheng.background-theme";
 
 function definePreset(preset: BackgroundThemePreset): BackgroundThemePreset {
   return preset;
+}
+
+function monochrome(dark: boolean): BackgroundThemeVariant {
+  const paper = dark ? "#000" : "#fff";
+  const ink = dark ? "#fff" : "#000";
+  return {
+    vars: {
+      "--bg-canvas": paper,
+      "--surface-0": paper,
+      "--surface-1": paper,
+      "--surface-2": dark ? "#222" : "#eee",
+      "--text-main": ink,
+      "--text-subtle": dark ? "#ddd" : "#333",
+      "--text-muted": dark ? "#bbb" : "#555",
+      "--border-strong": dark ? "#888" : "#777",
+      "--border-subtle": dark ? "#444" : "#ccc",
+      "--accent-primary": ink,
+      "--accent-secondary": dark ? "#ddd" : "#333",
+      "--bg-global-layer-1": "none",
+      "--bg-global-layer-2": "none",
+      "--bg-hero-layer-1": "none",
+      "--bg-hero-layer-2": "none",
+      "--bg-ecosystem-layer-1": "none",
+      "--bg-ecosystem-layer-2": "none",
+      "--bg-page-layer": "none",
+    },
+  };
 }
 
 export const backgroundThemePresets: readonly BackgroundThemePreset[] = [
@@ -380,6 +408,15 @@ export const backgroundThemePresets: readonly BackgroundThemePreset[] = [
         }
       }
     }
+  }),
+  definePreset({
+    id: "monochrome",
+    label: "Monochrome",
+    description: "Black on white in light mode, white on black in dark mode.",
+    intensity: "quiet",
+    animationProfile: "still",
+    heroEnhancement: "subtle",
+    variants: { light: monochrome(false), dark: monochrome(true) },
   })
 ];
 

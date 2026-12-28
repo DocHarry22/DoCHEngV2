@@ -603,3 +603,62 @@ body::after {
     opacity: calc(var(--bg-page-ambient-opacity) * 0.72);
   }
 }
+
+/* Use the approved artwork directly. Let next-themes select it before hydration. */
+.docheng-brand {
+  display: inline-block;
+  width: clamp(8.5rem, 43vw, 10.5rem);
+  aspect-ratio: 2949 / 880;
+  background: url("/brand/emerald-light.png") center / contain no-repeat;
+}
+.dark .docheng-brand {
+  background-image: url("/brand/emerald-dark.png");
+}
+.ecosystem-stage .docheng-brand {
+  width: min(13.75rem, 59vw);
+}
+:root[data-background-theme="monochrome"] .docheng-brand {
+  background-image: url("/brand/emerald-black.png");
+}
+:root.dark[data-background-theme="monochrome"] .docheng-brand {
+  background-image: url("/brand/emerald-white.png");
+}
+:root[data-background-theme="monochrome"] .action-button {
+  background: var(--text-main);
+  color: var(--bg-canvas);
+}
+.background-presets {
+  max-height: min(68dvh, 38rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@media (max-width: 639px) {
+  .background-presets {
+    position: static;
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+  .background-presets.invisible { display: none; }
+}
+@media (forced-colors: active), print {
+  .docheng-brand {
+    background: none !important;
+    width: auto;
+    aspect-ratio: auto;
+  }
+  .docheng-brand .sr-only {
+    position: static;
+    width: auto;
+    height: auto;
+    clip: auto;
+    white-space: normal;
+  }
+}
+:root[data-background-theme="monochrome"] .text-link {
+  color: var(--text-main);
+  text-decoration: underline;
+}
+:root[data-background-theme="monochrome"] [class~="bg-[#075fbe]"] {
+  background-color: var(--text-main);
+  color: var(--bg-canvas);
+}

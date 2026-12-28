@@ -138,6 +138,19 @@ export function BackgroundThemeProvider({
 
   return (
     <BackgroundThemeContext.Provider value={value}>
+      {/* React hoists these to the head. Match the tab independently of the page. */}
+      <link
+        rel="icon"
+        type="image/png"
+        media="(prefers-color-scheme: light)"
+        href={themeId === "monochrome" ? "/brand/icon-black.png" : "/brand/icon-light.png"}
+      />
+      <link
+        rel="icon"
+        type="image/png"
+        media="(prefers-color-scheme: dark)"
+        href={themeId === "monochrome" ? "/brand/icon-white.png" : "/brand/icon-dark.png"}
+      />
       {children}
     </BackgroundThemeContext.Provider>
   );

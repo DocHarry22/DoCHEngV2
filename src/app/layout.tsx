@@ -16,20 +16,7 @@ import "./marketplace.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.docheng.co.za"),
   icons: {
-    icon: [
-      {
-        url: "/nav-logo-symbol-whitebackground.png",
-        type: "image/png",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "/nav-logo-symbol.png",
-        type: "image/png",
-        media: "(prefers-color-scheme: dark)",
-      },
-    ],
-    shortcut: ["/nav-logo-symbol-whitebackground.png"],
-    apple: ["/nav-logo-symbol-whitebackground.png"],
+    apple: ["/brand/icon-light.png"],
   },
   title: {
     default: "DoCHEng — Driven by Curiosity",
