@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { publishedCatalogue } from "@/lib/server/catalogue";
-import { catalogueWithPublicReleaseFeed } from "@/lib/server/public-release-feed";
+import { catalogueWithPublicReleaseFeed, releaseFeedSources } from "@/lib/server/public-release-feed";
 import { productAction, portfolioLabel, publicReleaseDownloads } from "@/lib/catalogue";
+import { ReleaseTile } from "@/components/apps/release-marketplace";
 import { ProductIcon } from "@/components/apps/product-icon";
 import { ScreenshotGallery } from "@/components/apps/screenshot-gallery";
 import { Section } from "@/components/ui/section";
@@ -48,7 +49,7 @@ export default async function Product({ params }: Props) {
     url: "https://www.docheng.co.za/products/" + slug,
   };
   return (
-    <Section className="space-y-10 py-16">
+    <Section className="py-10 sm:py-12" containerClassName="space-y-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -109,11 +110,16 @@ export default async function Product({ params }: Props) {
           </p>
           <p className="text-sm">
             {downloads.length
-              ? downloads.length + " verified public release files"
+              ? downloads.length + (downloads.length === 1 ? " verified public release file" : " verified public release files")
               : "No verified Windows or Android installer"}
           </p>
         </Card>
       </div>
+      {downloads.length ? <div id="product-installers" className="scroll-mt-24 space-y-4 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-1)] p-4 sm:p-6">
+        <div className="space-y-1"><p className="eyebrow">Software marketplace</p><h2 className="text-2xl font-semibold">Get the public installer</h2><p className="text-sm text-[var(--text-subtle)]">Select a published platform. Preview releases are for evaluation; verify compatibility before installing.</p></div>
+        <div className={downloads.length > 1 ? "grid gap-4 md:grid-cols-2" : "max-w-2xl"}>{downloads.map(download=><ReleaseTile key={download.release.id} download={download} feed={product.releaseFeed} enrolled={releaseFeedSources.some(source=>source.slug===product.slug)}/>)}</div>
+        <Link className="text-link inline-block text-sm" href="/downloads">Explore the software marketplace →</Link>
+      </div> : null}
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <h2 className="text-2xl font-semibold">Built for a clear purpose</h2>

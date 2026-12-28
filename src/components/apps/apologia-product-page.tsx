@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { publicReleaseDownloads, type CatalogueProduct } from "@/lib/catalogue";
 import { apologiaAppUrl, apologiaAvailability, apologiaFaq, apologiaFeatures, apologiaGraphUrl } from "@/lib/apologia-content";
+import { ReleaseTile } from "@/components/apps/release-marketplace";
 import { ScreenshotGallery } from "@/components/apps/screenshot-gallery";
 import { Card } from "@/components/ui/card";
 import { Section } from "@/components/ui/section";
@@ -49,6 +50,10 @@ export function ApologiaProductPage({ product }: { product: CatalogueProduct }) 
         </Card>
       </div>
 
+      {androidDownload ? <div id="product-installers" className="scroll-mt-24 space-y-4 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-1)] p-4 sm:p-6">
+        <div className="space-y-1"><p className="eyebrow">Software marketplace</p><h2 className="text-2xl font-semibold">Get the Android preview</h2><p className="text-sm text-[var(--text-subtle)]">Published wrapper for evaluation; confirm device and hosted-service compatibility before installing.</p></div>
+        <div className="max-w-xl"><ReleaseTile download={androidDownload} feed={product.releaseFeed} enrolled/></div>
+      </div> : null}
       {product.screenshots.length ? (
         <div className="scroll-mt-28 space-y-5" id="apologia-screenshots">
           <div><p className="eyebrow">See the app</p><h2 className="mt-2 text-3xl font-semibold">Inside Apologia Sancta and the 3D Galaxy</h2></div>

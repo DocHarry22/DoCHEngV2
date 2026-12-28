@@ -15,6 +15,12 @@ export function ProductIcon({
       </span>
     );
   const paths: Record<string, React.ReactNode> = {
+    "docheng-accounts": (
+      <>
+        <rect x="5" y="4" width="22" height="24" rx="4"/>
+        <path d="M10 10h12M10 15h4m4 0h4m-12 5h4m4 0h4m-8 5h8"/>
+      </>
+    ),
     desk: (
       <>
         <rect x="5" y="5" width="22" height="22" rx="4" />
