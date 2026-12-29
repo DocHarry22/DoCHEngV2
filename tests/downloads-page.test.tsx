@@ -46,3 +46,14 @@ it("keeps web and development access distinct and excludes installer links from 
   expect(container.querySelectorAll("article[id]")).toHaveLength(11);
   expect(container.querySelector('article[id] a[href$=".apk"],article[id] a[href$=".msi"]')).not.toBeInTheDocument();
 });
+
+it("lists the portable Accounts review separately, with the existing installer still available", async () => {
+  render(await Downloads());
+  const preview=screen.getByRole("region",{name:"Accounts manual evaluation preview"});
+  expect(preview).toHaveTextContent("Latest manual preview · v0.5.2");
+  expect(preview).toHaveTextContent("native upgrade, migration and rollback are not verified");
+  expect(screen.getByRole("link",{name:/Review release & download ZIP/})).toHaveAttribute("href","https://github.com/DocHarry22/docheng-accounts-releases/releases/tag/v0.5.2-review.1");
+  expect(screen.getByRole("link",{name:/^Download for Windows$/})).toHaveAttribute("href","https://github.com/DocHarry22/docheng-accounts-releases/releases/download/v0.3.0/DoCHEngAccounts-0.3.0-Setup.msi");
+  fireEvent.click(screen.getByRole("button",{name:/Android 1/}));
+  expect(screen.queryByRole("region",{name:"Accounts manual evaluation preview"})).not.toBeInTheDocument();
+});

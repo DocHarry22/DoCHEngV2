@@ -4,6 +4,7 @@ import { publishedCatalogue } from "@/lib/server/catalogue";
 import { catalogueWithPublicReleaseFeed, releaseFeedSources } from "@/lib/server/public-release-feed";
 import { productAction, portfolioLabel, publicReleaseDownloads } from "@/lib/catalogue";
 import { ReleaseTile } from "@/components/apps/release-marketplace";
+import { AccountsReviewDownload } from "@/components/apps/accounts-review-download";
 import { ProductIcon } from "@/components/apps/product-icon";
 import { ScreenshotGallery } from "@/components/apps/screenshot-gallery";
 import { Section } from "@/components/ui/section";
@@ -120,6 +121,7 @@ export default async function Product({ params }: Props) {
         <div className={downloads.length > 1 ? "grid gap-4 md:grid-cols-2" : "max-w-2xl"}>{downloads.map(download=><ReleaseTile key={download.release.id} download={download} feed={product.releaseFeed} enrolled={releaseFeedSources.some(source=>source.slug===product.slug)}/>)}</div>
         <Link className="text-link inline-block text-sm" href="/downloads">Explore the software marketplace →</Link>
       </div> : null}
+      {slug === "docheng-accounts" && product.visibility === "public" && <AccountsReviewDownload/>}
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <h2 className="text-2xl font-semibold">Built for a clear purpose</h2>

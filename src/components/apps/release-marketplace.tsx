@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ProductIcon } from "@/components/apps/product-icon";
 import type { CatalogueProduct, publicReleaseDownloads as downloadsType } from "@/lib/catalogue";
 import styles from "./release-marketplace.module.css";
+import { AccountsReviewDownload } from "./accounts-review-download";
 
 type Download = ReturnType<typeof downloadsType>[number];
 type Listing = Pick<CatalogueProduct, "slug" | "name" | "summary" | "category" | "icon" | "logoUrl" | "launch" | "releaseFeed" | "support"> & { readiness: string; downloads: Download[]; enrolled: boolean };
@@ -69,6 +70,7 @@ function ListingCard({ product, filter }: { product: Listing; filter: Filter }) 
     </div>
     <p className={styles.summary}>{product.summary}</p>
     {install && <div className={styles.releaseStack}>{releases.map(d => <ReleaseTile key={d.release.id} download={d} feed={product.releaseFeed} enrolled={product.enrolled}/>)}</div>}
+    {product.slug === "docheng-accounts" && (filter === "All" || filter === "Windows") && <AccountsReviewDownload/>}
     {web && <a href={product.launch!.url} className={styles.secondary} target="_blank" rel="noopener noreferrer"><Icon name="Web"/> {product.launch!.scope === "login-page" ? "Open sign-in" : "Open web app"}<Icon name="external" className={styles.trailing}/></a>}
     {!install && !web && <><FeedStatus feed={product.releaseFeed} enrolled={product.enrolled}/><span className={styles.unavailable}>No public installer</span><Link className={styles.secondary} href={product.support}>Enquire about access <Icon name="arrow" className={styles.trailing}/></Link></>}
     <Link className={styles.textAction} href={"/products/"+product.slug}>Product details <Icon name="arrow"/></Link>

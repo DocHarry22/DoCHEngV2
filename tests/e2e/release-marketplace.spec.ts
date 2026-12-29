@@ -34,8 +34,8 @@ test("checksums disclose and copy via keyboard without changing installer eligib
  await context.grantPermissions(['clipboard-read','clipboard-write']);
  await page.goto('/downloads#docheng-accounts');
  const card=page.locator('#docheng-accounts');
- const summary=card.locator('summary');await summary.focus();await page.keyboard.press('Enter');
- await expect(card.locator('details')).toHaveAttribute('open','');
+ const summary=card.locator('summary').filter({hasText:'Release details'});await summary.focus();await page.keyboard.press('Enter');
+ await expect(summary.locator('..')).toHaveAttribute('open','');
  const hash=card.locator('code');await expect(hash).toHaveText('43fd25e1e92b919bbb863d46bbdfc34c4229121d46cf5327108b3f493b0e055a');
  await card.getByRole('button',{name:'Copy SHA-256 for Windows'}).click();
  await expect(card.getByRole('status')).toHaveText('Checksum copied.');
@@ -59,4 +59,19 @@ test("marketplace accessible structure, theme and responsive widths", async ({pa
   await page.setViewportSize({width,height:850});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
  }
+});
+
+test("Accounts manual preview remains distinct from the fallback installer", async ({page})=>{
+ await page.goto('/downloads#docheng-accounts');
+ const preview=page.getByRole('region',{name:'Accounts manual evaluation preview'});
+ await expect(preview).toBeVisible();
+ await expect(preview).toContainText('Evaluation only');
+ await expect(page.getByRole('link',{name:'Download for Windows',exact:true})).toHaveAttribute('href','https://github.com/DocHarry22/docheng-accounts-releases/releases/download/v0.3.0/DoCHEngAccounts-0.3.0-Setup.msi');
+ await preview.getByText('Preview file checksum',{exact:true}).click();
+ await expect(preview.getByRole('link',{name:'Manual ZIP download'})).toHaveAttribute('href','https://github.com/DocHarry22/docheng-accounts-releases/releases/download/v0.5.2-review.1/DoCHEngAccounts-0.5.2-portable-review-20261229.zip');
+ await expect(preview).toContainText('af35ac24ad39f5c8bd3b3988d319dbcae43e6c85aeef6bc9fe172d41beb563d1');
+ await page.goto('/products/docheng-accounts');
+ await expect(preview).toBeVisible();
+ await expect(page.getByRole('link',{name:'Download for Windows',exact:true})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
